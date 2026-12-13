@@ -1,5 +1,3 @@
-import { cacheLife } from 'next/cache'
-
 export default async function Home() {
   return (
     <>
@@ -41,7 +39,6 @@ function NavBtn({ text, id }: { text: string; id: string }) {
 }
 
 async function getCurrentYear() {
-  'use cache'
-  cacheLife('max')
+  'use client'
   return new Date().getFullYear()
 }
