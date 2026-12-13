@@ -75,11 +75,11 @@ header {
 }
 
 main {
-  background-color: #444;
   border-radius: 10px;
   padding: 20px;
   margin-top: 20px;
   min-height: 100vh;
+  background-color: transparent;
 }
 
 footer {
@@ -87,4 +87,18 @@ footer {
   border-top: 5px solid #444;
   border-radius: 10px 10px 0 0;
   padding: 0px;
+}
+
+.text-gray-700 {
+  color: #666;
+}
+
+.main-outer {
+  background-color: #444;
+  border-radius: 10px;
+  margin: 20px;
+}
+
+.main-outer * {
+  background-color: transparent;
 }
