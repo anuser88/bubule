@@ -1,7 +1,6 @@
-// import Image from "next/image";
-"use client";
+import { cacheLife } from 'next/cache'
 
-export default function Home() {
+export default async function Home() {
   return (
     <>
       <nav className="flex items-center justify-center p-4 bg-gray-100 border-b">
@@ -18,7 +17,7 @@ export default function Home() {
       </main>
       <footer className="flex items-center justify-center p-4 border-t">
         <p className="text-sm text-gray-500 no-bg">
-          &copy; {new Date().getFullYear()} <a href="https://github.com/anuser88/" className="no-bg hover:underline">
+          &copy; {await getCurrentYear()} <a href="https://github.com/anuser88/" className="no-bg hover:underline">
             ezx6t
           </a>. All rights reserved.
         </p>
@@ -36,4 +35,10 @@ function NavBtn({ text, id }: { text: string; id: string }) {
       {text}
     </button>
   );
+}
+
+async function getCurrentYear() {
+  'use cache'
+  cacheLife('max')
+  return new Date().getFullYear()
 }
