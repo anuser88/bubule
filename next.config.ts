@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  basePath: '/bubule',
   turbopack: {
     rules: {
       "*.css": {
